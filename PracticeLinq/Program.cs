@@ -14,6 +14,7 @@ var people = new List<Person>
 };
 
 // Task 2
+Console.WriteLine("------------ Task 2 ------------");
 var youngestInCities = people
     .GroupBy(p => p.CityId)
     .Select(g => g.OrderBy(p => p.Age).First())
@@ -26,6 +27,7 @@ foreach (var person in youngestInCities)
 }
 
 // Task 3
+Console.WriteLine("------------ Task 3 ------------");
 var cityResidentWithAverage = cities
     .Select(x =>
         new
@@ -49,4 +51,41 @@ foreach (var city in cityResidentWithAverage)
         Console.WriteLine($" - {resident.Name}, Age: {resident.Age}");
     }
 }
-    
+
+// Task 4
+Console.WriteLine("------------ Task 4 ------------");
+var cityResidents = people
+    .Join(cities,
+        person => person.CityId,
+        city => city.Id,
+        (person, city) => new { person.Name, CityName = city.Name })
+    .GroupBy(x => x.CityName)
+    .Select(g => new
+    {
+        CityName = g.Key,
+        Residents = g.Select(x => x.Name).ToList()
+    });
+
+foreach (var resident in cityResidents)
+{
+    Console.WriteLine($"City: {resident.CityName}");
+    foreach (var name in resident.Residents)
+    {
+        Console.WriteLine($" - {name}");
+    }
+}
+
+// Task 5
+Console.WriteLine("------------ Task 5 ------------");
+var peopleInSpecificCities = people
+    .Join(cities,
+        person => person.CityId,
+        city => city.Id,
+        (person, city) => new { person.Name, CityName = city.Name })
+    .Where(x => x.CityName.StartsWith("N") || x.CityName.StartsWith("L"))
+    .ToList();
+
+foreach (var peopleInSpecificCity in peopleInSpecificCities)
+{
+    Console.WriteLine($"{peopleInSpecificCity.Name} lives in {peopleInSpecificCity.CityName}");
+}
